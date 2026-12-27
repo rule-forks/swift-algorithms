@@ -19,7 +19,10 @@ extension Swift::MutableCollection {
         subrange: Range<Index>,
         by belongsInSecondPartition: (Element) throws -> Bool
     ) rethrows -> Index {
-        try separate(in: subrange, where: belongsInSecondPartition)
+        guard let index = try separate(in: subrange, where: belongsInSecondPartition) else {
+            preconditionFailure("The range is out of bounds")
+        }
+        return index
     }
 
     @inlinable
@@ -36,7 +39,10 @@ extension Swift::MutableCollection {
         subrange: Range<Index>,
         by belongsInSecondPartition: (Element) throws -> Bool
     ) rethrows -> Index {
-        try partition(in: subrange, where: belongsInSecondPartition)
+        guard let index = try partition(in: subrange, where: belongsInSecondPartition) else {
+            preconditionFailure("The range is out of bounds")
+        }
+        return index
     }
 }
 
@@ -44,12 +50,15 @@ extension Swift::MutableCollection {
     @inlinable
     @discardableResult
     public mutating func rotate(subrange: Range<Index>, toStartAt newStart: Index) -> Index {
-        rotate(in: subrange, to: newStart)
+        guard let index = rotate(in: subrange, to: newStart) else {
+            preconditionFailure("The range or its new start is out of bounds")
+        }
+        return index
     }
 
     @inlinable
     @discardableResult
     public mutating func rotate(toStartAt newStart: Index) -> Index {
-        rotate(to: newStart)
+        rotate(subrange: startIndex..<endIndex, toStartAt: newStart)
     }
 }

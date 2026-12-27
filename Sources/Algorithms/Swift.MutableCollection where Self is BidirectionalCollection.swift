@@ -40,7 +40,14 @@ extension Swift::MutableCollection where Self: Swift::BidirectionalCollection {
 extension Swift::MutableCollection where Self: Swift::BidirectionalCollection {
     @inlinable
     public mutating func reverse(subrange: Range<Index>) {
-        reverse(in: subrange)
+        var low = subrange.lowerBound
+        var high = subrange.upperBound
+        while low < high {
+            formIndex(before: &high)
+            guard low < high else { return }
+            swapAt(low, high)
+            formIndex(after: &low)
+        }
     }
 }
 
@@ -48,13 +55,16 @@ extension Swift::MutableCollection where Self: Swift::BidirectionalCollection {
     @inlinable
     @discardableResult
     public mutating func rotate(subrange: Range<Index>, toStartAt newStart: Index) -> Index {
-        rotate(in: subrange, to: newStart)
+        guard let index = rotate(in: subrange, to: newStart) else {
+            preconditionFailure("The range or its new start is out of bounds")
+        }
+        return index
     }
 
     @inlinable
     @discardableResult
     public mutating func rotate(toStartAt newStart: Index) -> Index {
-        rotate(to: newStart)
+        rotate(subrange: startIndex..<endIndex, toStartAt: newStart)
     }
 }
 
