@@ -24,16 +24,22 @@ extension UniquePermutationsSequence where Base.Element: Swift::Hashable {
     @inlinable
     internal init(_ base: Base, _ range: (some RangeExpression<Int>)?) {
         var firsts: [Base.Element: Int] = [:]
-        var groups: [[Base.Index]] = []
+        firsts.reserveCapacity(base.count)
+        var groups: [(first: Base.Index, size: Int)] = []
+        groups.reserveCapacity(base.count)
         for index in base.indices {
             if let group = firsts[base[index]] {
-                groups[group].append(groups[group][0])
+                groups[group].size += 1
             } else {
                 firsts[base[index]] = groups.count
-                groups.append([index])
+                groups.append((first: index, size: 1))
             }
         }
-        let twins = groups.flatMap { $0 }
+        var twins: [Base.Index] = []
+        twins.reserveCapacity(base.count)
+        for group in groups {
+            twins.append(contentsOf: repeatElement(group.first, count: group.size))
+        }
         self.base = base
         self.inner =
             range.map { Collection.Permutations(distinct: twins, lengths: Range(counts: $0)) }
