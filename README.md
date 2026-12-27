@@ -47,7 +47,7 @@ On Apple platforms a mirror helps only where the package that takes the original
 
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4 for Linux and for macOS, iOS, tvOS, watchOS and visionOS 27.
 
-`Guides` and `Sources/Algorithms/Documentation.docc` hold Apple's guides to the API and its documentation, unchanged. Apple's tests also reach names that are not public. `FlattenCollection`, `interspersedMap(_:with:)`, `nextPermutation()` and `_reverse(subrange:until:)` are here for those tests alone, and nothing else uses them. The fork's own tests are in `Fork Tests`.
+`Sources/Algorithms/Documentation.docc` holds Apple's documentation of the API, unchanged; Apple's guides to it are in [apple/swift-algorithms](https://github.com/apple/swift-algorithms/tree/1.2.1/Guides). Apple's tests also reach names that are not public. `FlattenCollection`, `interspersedMap(_:with:)`, `nextPermutation()` and `_reverse(subrange:until:)` are here for those tests alone, and nothing else uses them. The fork's own tests are in `Fork Tests`.
 
 No rule.codes package depends on this one.
 
@@ -71,4 +71,4 @@ No rule.codes package depends on this one.
 
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the guides, the documentation, the tests and the code marked above as Apple's are Apple's and the Swift project authors', under the Apache 2.0 licence with its Runtime Library Exception in `LICENSE-APACHE`. Each file that comes from the original keeps its header, and a changed one says so.
+This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the documentation, the tests and the code marked above as Apple's are Apple's and the Swift project authors', under the Apache 2.0 licence with its Runtime Library Exception in `LICENSE-APACHE`. Each file that comes from the original keeps its header, and a changed one says so.
